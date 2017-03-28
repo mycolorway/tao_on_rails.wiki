@@ -8,7 +8,7 @@
 
 Rails的UI模块可以抽象为下图所示的模型：
 
-![Rails UI Component](http://onijcmehl.bkt.clouddn.com/tao/rails-ui-component.jpg)
+![Rails UI Component](http://onijcmehl.bkt.clouddn.com/tao/rails-ui-component.png)
 
 在传统的Rails开发流程中，通常会通过partial模版来实现模版共享，但是partial模版并不能满足大型SaaS软件对模块化的需求；另一方面也许是为了给开发者最大的自由度，Rails官方并没有推荐的方式实现前端交互的模块化，于是在大型SaaS软件中，随着时间的推移，前端交互脚本经常会变的越来越混乱、难以维护和扩展。
 
