@@ -18,5 +18,8 @@ Rails的UI模块可以抽象为下图所示的模型：
 * 提供默认的渲染逻辑（如果找到对应的partial就渲染partial，如果没有就渲染默认的Custom Element容器）；
 * 子类中可以根据需要定义attribute或者helper method，成为类似Presenter的角色，将原来杂乱的view helper有序的组织起来。
 
-`Tao on Rails`在客户端也提供了一个Component基础类`Tao.Component`，这个类其实是HTMLElement的子类，它封装了Custom Elements V1的很多接口，方便我们基于Custom Elements V1来实现前端交互的模块化。
+`Tao on Rails`在客户端也提供了一个Component基础类`Tao.Component`，这个类其实是`HTMLElement` 的子类，它封装了Custom Elements V1的很多接口，方便我们基于Custom Elements V1来实现前端交互的模块化。
 
+## 非UI的模块化：Tao Module
+
+## Tao Application
