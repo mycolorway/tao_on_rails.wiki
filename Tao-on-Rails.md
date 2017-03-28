@@ -1,9 +1,22 @@
 ## 什么是Tao？
 
-`Tao`是中文“道”的英文单词，这个项目可以理解为我们团队的“前端之道”，反映了我们做产品的方法与态度。
+`Tao`是中文“道”的英文单词，可以理解为我们团队的“前端之道”、“工程之道”或者“产品之道”，反映了我们做产品的方法与态度。
 
-`Tao on Rails`本质上是[Ruby on Rails](http://rubyonrails.org/)在前端模块化方向的补充，填补了RoR在大型SasS软件前端模块化方面的空白。所以`Tao on Rails`的开发模式跟传统的RoR是一样：前端脚本只负责交互行为，交互行为会产生remote link/form请求，服务器端处理数据，然后渲染模版，最后通过SJR响应更新页面或者局部的状态。
+`Tao on Rails`本质上是[Ruby on Rails](http://rubyonrails.org/)在前端模块化方向的补充，填补了Rails在大型SasS软件前端模块化方面的空白。所以`Tao on Rails`的开发模式跟传统的Rails是一样：前端脚本只负责交互行为，交互行为会产生remote link/form请求，服务器端处理数据，然后渲染模版，最后通过SJR响应更新页面或者局部的状态。
 
 ## UI的模块化：Tao Component
 
+Rails的UI模块可以抽象为下图所示的模型：
+
+![Rails UI Component](http://onijcmehl.bkt.clouddn.com/tao/rails-ui-component.jpg)
+
+在传统的Rails开发流程中，通常会通过partial模版来实现模版共享，但是partial模版并不能满足大型SaaS软件对模块化的需求；另一方面也许是为了给开发者最大的自由度，Rails官方并没有推荐的前端交互模块化机制，在大型SaaS软件中，随着时间的推移，前端的交互脚本经常会越来越混乱、难以维护和扩展。
+
+`Tao on Rails`在服务器端提供了一个Component基础类`TaoOnRails::Components::Base`，这个基础类实现了这些功能：
+
+* 在ActionView加载之后动态的定义Component对应的view helper方法，这个helper是渲染Component的入口；
+* 提供默认的渲染逻辑（如果找到对应的partial就渲染partial，如果没有就渲染默认的Custom Element容器）；
+* 子类中可以根据需要定义attribute或者helper method，成为类似Presenter的角色，将原来杂乱的view helper有序的组织起来。
+
+`Tao on Rails`在客户端也提供了
 
