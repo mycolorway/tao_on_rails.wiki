@@ -15,10 +15,12 @@ Rails 的 UI 模块可以抽象为下图所示的模型：
 Tao on Rails 在服务器端提供了一个 Component 基础类 [TaoOnRails::Components::Base](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/tao_on_rails/components/base.rb)，这个基础可以为子类提供这些功能：
 
 * 在 ActionView 加载之后动态的定义 Component 对应的 view helper 方法，这个 helper 是渲染 Component 的入口；
-* 提供默认的渲染逻辑（如果找到对应的 partial 就渲染 partial，如果没有就渲染默认的 Custom Element 容器）；
+* 提供默认的渲染逻辑（如果找到对应的 partial 就渲染 partial，如果没有就渲染默认的 Custom Element）；
 * 可以根据需要定义 attribute 或者 helper method，成为类似 Presenter 的角色，将原来杂乱的 view helper 有序的组织起来。
 
 Tao on Rails 在客户端也提供了一个 Component 基础类 [Tao.Component](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/assets/javascripts/tao/component.coffee)，这个类其实是 `HTMLElement` 的子类，它封装了 [Custom Elements V1](https://developers.google.com/web/fundamentals/getting-started/primers/customelements) 的很多接口，方便我们基于 Custom Elements V1 来实现前端交互的模块化。
+
+通过两个 Component 类，Tao on Rails 把后端的模版渲染和前端的交互串联起来，形成UI模块的一个完整的闭环。
 
 ## 非UI的模块化：Tao Module
 
@@ -38,6 +40,13 @@ Tao on Rails 提倡尽量把页面的逻辑抽象到 Component 里面，通常 T
 
 ## Tao Application
 
+Tao on Rails 应用程序的生命周期是通过 [Tao.Application](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/assets/javascripts/tao/application.coffee) 这个类来管理的，`Tao.Application` 是 `Tao.Module` 的子类。
 
+`Tao.Application` 的对象会在页面渲染之前被创建，它会在初始化的时候做这些事情：
+
+* _initGon：初始化来自服务器端的变量（依赖 [Gon gem](https://github.com/gazay/gon)）；
+* _initI18n: 设置默认locale（依赖 [i18n-js](https://github.com/fnando/i18n-js)）；
+* _initUjs：初始化 remote 链接的全局交互；
+* _initTurbolinks: 绑定 Turbolinks 相关事件，访问／离开页面的时候创建／销毁 Tao Page 对象。
 
 
