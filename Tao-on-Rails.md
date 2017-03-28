@@ -30,4 +30,14 @@ Rails的UI模块可以抽象为下图所示的模型：
 * Events接口
 * Property/Option定义接口
 
+## Tao Page
+
+在`Tao on Rails`里，Page也是一种特殊的Component。每个页面的内容都会放到一个Custom Element里面，这个Custom Element继承自Tao.Page，而Tao.Page又是继承自Tao.Component的。
+
+Tao on Rails提倡尽量把页面的逻辑抽象到Component里面，通常Tao Page里面的交互逻辑是很少的，只需要处理页面里Components之间的通信。
+
 ## Tao Application
+
+
+
+
