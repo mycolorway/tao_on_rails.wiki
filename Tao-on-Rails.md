@@ -2,7 +2,7 @@
 
 `Tao` 是中文“道”的英文单词，可以理解为我们团队的“前端之道”、“工程之道”或者“产品之道”，反映了我们做产品的方法与态度。
 
-Tao on Rails 本质上是 [Ruby on Rails](http://rubyonrails.org/) 在前端模块化方面的补充，填补了 Rails 在大型 SasS 软件前端模块化需求上的空白。所以 Tao on Rails 的开发模式跟传统的Rails基本上是一样的：前端脚本只负责交互行为，交互行为会产生 remote link/form 请求，服务器端处理数据、渲染模版，然后通过 SJR 响应更新页面或者局部的状态。
+Tao on Rails 本质上是 [Ruby on Rails](http://rubyonrails.org/) 在前端模块化方面的补充，填补了 Rails 在大型 SasS 软件前端模块化需求上的空白。所以 Tao on Rails 的开发模式跟传统的Rails基本上是一样的：前端脚本负责交互逻辑，交互行为会产生 remote link/form 请求，服务器端处理数据、渲染模版，然后通过 SJR 响应更新页面或者局部的状态。
 
 ## UI 的模块化：Tao Component
 
@@ -10,9 +10,9 @@ Rails 的 UI 模块可以抽象为下图所示的模型：
 
 ![Rails UI Component](http://onijcmehl.bkt.clouddn.com/tao/rails-ui-component.png)
 
-在传统的 Rails 开发流程中，通常会通过 partial 模版来实现模版共享，但是 partial 模版并不能满足大型 SaaS 软件对模块化的需求；另一方面也许是为了给开发者最大的自由度，Rails 官方并没有推荐的方式实现前端交互的模块化，于是在大型 SaaS 软件中，随着时间的推移，前端交互脚本经常会变的越来越混乱、难以维护和扩展。
+在传统的 Rails 开发流程中，通常会通过 partial 模版来实现模版共享，但是 partial 模版并不能满足大型 SaaS 软件对模块化的需求；另一方面，也许是为了给开发者最大的自由度，Rails 官方并没有前端交互模块化的推荐方案，于是在大型 SaaS 软件中，随着时间的推移，前端交互脚本经常会变的越来越混乱、难以维护和扩展。
 
-Tao on Rails 在服务器端提供了一个 Component 基础类 [TaoOnRails::Components::Base](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/tao_on_rails/components/base.rb)，这个基础可以为子类提供这些功能：
+Tao on Rails 在服务器端提供了一个 Component 基础类 [TaoOnRails::Components::Base](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/tao_on_rails/components/base.rb)，这个基础类可以为它的子类提供这些功能：
 
 * 在 ActionView 加载之后动态的定义 Component 对应的 view helper 方法，这个 helper 是渲染 Component 的入口；
 * 提供默认的渲染逻辑（如果找到对应的 partial 就渲染 partial，如果没有就渲染默认的 Custom Element）；
@@ -26,7 +26,7 @@ Tao on Rails 在客户端也提供了一个 Component 基础类 [Tao.Component](
 
 在开发 Tao Component 过程中，有时候需要抽象一些非 UI 模块来实现特定的功能。比如，[tao_popover](https://github.com/mycolorway/tao_popover)组件需要一个 [Direction](https://github.com/mycolorway/tao_popover/blob/master/lib/assets/javascripts/tao_popover/direction.coffee) 模块来计算popover出现的方向，然后用 [Position](https://github.com/mycolorway/tao_popover/blob/master/lib/assets/javascripts/tao_popover/position.coffee) 模块来计算popover出现的具体位置。
 
-Tao on Rails 在客户端提供了一个 Module 基础类 [TaoModule](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/assets/javascripts/tao/module.coffee)，这个基础类可以为子类提供这些功能：
+为了方便编写这类非UI模块，Tao on Rails 在客户端提供了一个 Module 基础类 [TaoModule](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/assets/javascripts/tao/module.coffee)，这个基础类可以为子类提供这些功能：
 
 * Mixin 接口
 * Events 接口
@@ -42,7 +42,7 @@ Tao on Rails 提倡尽量把页面的逻辑抽象到 Component 里面，通常 T
 
 Tao on Rails 应用程序的生命周期是通过 [Tao.Application](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/assets/javascripts/tao/application.coffee) 这个类来管理的，`Tao.Application` 是 `Tao.Module` 的子类。
 
-`Tao.Application` 的对象会在页面渲染之前被创建，它会在初始化的时候做这些事情：
+`Tao.Application` 的对象会在初始化的时候做这些事情：
 
 * _initGon：初始化来自服务器端的变量（依赖 [Gon gem](https://github.com/gazay/gon)）；
 * _initI18n: 设置默认locale（依赖 [i18n-js](https://github.com/fnando/i18n-js)）；
