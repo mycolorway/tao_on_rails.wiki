@@ -1,6 +1,6 @@
 Tao on Rails 已经默认提供了 Page 组件的 Base 类：后端的 `TaoOnRails::Components::PageComponent` 定义了页面容器的 render 逻辑和 view helper 方法；前端的 `TaoPage` 定义了页面默认的交互逻辑。
 
-如果项目是通过 Tao on Rails 的新项目模版生成的，那么 `layouts/application.html` 里面已经默认采用 TaoPage 的 view helper 来渲染页面容器，否则需要手动修改一下 `layouts/application.html` 的 body：
+如果项目是通过 Tao on Rails 的新项目模版生成的，那么 `layouts/application.html` 里面已经默认采用 TaoPage 的 view helper 来渲染页面容器，否则需要手动修改一下 `application.html` 的 body：
 
 ```html
   <body>
