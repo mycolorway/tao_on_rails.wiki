@@ -34,7 +34,7 @@ class Todos::ItemComponent < ApplicationComponent
 end
 ```
 
-这个 Component 类会帮助我们动态的定义对应的 view helper 方法，方法的默认命名规则是 `Component.tag_name.underscore`，而 `tag_name` 的定义是：
+这个 Component 类会帮助我们动态定义对应的 view helper 方法，方法的默认命名规则是 `Component.tag_name.underscore`，而 `tag_name` 的定义是：
 
 ```ruby
 # from TaoOnRails::Components::Base
@@ -54,7 +54,7 @@ def self.tag_prefix
 end
 ```
 
-比如上面的 `Todos::ItemComponent` 对应的 view helper 名称就是 `tao_todo_item`，其中 `tao` 这个前缀是可以在 ApplicationComponent 或者 ItemComponent 里面重新定义的，比如：
+`Todos::ItemComponent` 对应的 view helper 名称就是 `tao_todo_item`，其中 `tao` 这个前缀是可以在 ApplicationComponent 或者 ItemComponent 里面重新定义的，比如：
 
 ```
 class Todos::ItemComponent < ApplicationComponent
