@@ -87,7 +87,7 @@ Component 类的另一个作用是决定组件的渲染逻辑，默认的渲染�
 <tao-todo-item>
 ```
 
-Component 对象的实例会作为 local variable 传入这个 partial，所以模版里面可以使用 `component` 实例的任何 public attribute／method。假设我们现在有一个产品需求是，Todo 内容里面的 “#XXX#” 格式会定义任务的 Tag，Tag 需要渲染为链接，我们可以通过 Component 类的两个 public method 来实现这个需求：
+Component 对象的实例会作为 local variable 传入这个 partial，所以模版里面可以使用 `component` 实例的任何 public attribute／method。假设我们现在有一个产品需求是，Todo 内容里面的 “#XXX#” 格式会定义任务的 Tag，Tag 需要渲染为链接，我们可以通过增加两个 public method 来实现这个需求：
 
 ```ruby
 # app/components/todos/item_componnent.rb
@@ -117,6 +117,6 @@ end
       <%= link_to tag, '#', class: 'tag' %>
     <% end %>
   </div>
-  <div class="content"><%= component.todo.content %></div>
+  <div class="content"><%= component.todo.content_without_tags %></div>
 <tao-todo-item>
 ```
