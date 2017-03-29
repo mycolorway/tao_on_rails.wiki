@@ -97,9 +97,11 @@ class Todos::ItemComponent < ApplicationComponent
   ...
 
   def tags
+    /#(.+?)#/.match(todo.content).to_a
   end
 
   def content_without_tags
+    todo.content.gsub(/#(.+?)#/, '')
   end
 
 end
@@ -117,6 +119,6 @@ end
       <%= link_to tag, '#', class: 'tag' %>
     <% end %>
   </div>
-  <div class="content"><%= component.todo.content_without_tags %></div>
+  <div class="content"><%= component.content_without_tags %></div>
 <tao-todo-item>
 ```
