@@ -3,11 +3,11 @@ Tao on Rails 已经默认提供了 Page 组件的 Base 类：后端的 `TaoOnRai
 如果项目是通过 Tao on Rails 的新项目模版生成的，那么 `layouts/application.html` 里面已经默认采用 TaoPage 的 view helper 来渲染页面容器，否则需要手动修改一下 `application.html` 的 body：
 
 ```html
-  <body>
-    <%= tao_page layout: 'default' do %>
-      <%= yield %>
-    <% end %>
-  </body>
+<body>
+  <%= tao_page layout: 'default' do %>
+    <%= yield %>
+  <% end %>
+</body>
 ```
 
 在开发新页面的时候，除了编写 routes、controllers、views 里面的相关代码，另外需要创建 `app/assets/javascripts/resource/action_name.coffee` 和 `app/assets/stylesheets/resource/action_name.scss`，例如：
@@ -31,8 +31,8 @@ class CompaniesIndexPage extends TaoPage
 TaoPage.register CompaniesIndexPage
 ```
 
-```
-# app/assets/stylesheets/companies/index.coffee
+```scss
+// app/assets/stylesheets/companies/index.coffee
 .companies-index-page {
 }
 ```
