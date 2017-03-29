@@ -33,6 +33,7 @@ TaoPage.register CompaniesIndexPage
 
 ```scss
 // app/assets/stylesheets/companies/index.coffee
+
 .companies-index-page {
 }
 ```
