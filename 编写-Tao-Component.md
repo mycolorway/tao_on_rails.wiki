@@ -78,7 +78,7 @@ Component 类的另一个作用是决定组件的渲染逻辑，默认的渲染�
 
 所以现在我们需要在 `app/views/components/todos/` 文件夹里面创建 `_todo.html.erb` 模版，然后在这里面编写 Todo 组件的 HTML：
 
-```
+```html
 # app/views/components/todos/_todo.html.erb
 
 <tao-todo-item id="todo-item-<%= component.todo.id %>">
@@ -87,4 +87,36 @@ Component 类的另一个作用是决定组件的渲染逻辑，默认的渲染�
 <tao-todo-item>
 ```
 
-Component 对象的实例会作为 local variable 传入这个 partial，所以模版里面可以使用 component 实例里的任何 public attribute／method。
+Component 对象的实例会作为 local variable 传入这个 partial，所以模版里面可以使用 `component` 实例的任何 public attribute／method。假设我们现在有一个产品需求是，Todo 内容里面的 “#XXX#” 格式会定义任务的 Tag，Tag 需要渲染为链接，我们可以通过 Component 类的两个 public method 来实现这个需求：
+
+```ruby
+# app/components/todos/item_componnent.rb
+
+class Todos::ItemComponent < ApplicationComponent
+
+  ...
+
+  def tags
+  end
+
+  def content_without_tags
+  end
+
+end
+```
+
+然后修改 `_todo.html.erb`：
+
+```
+# app/views/components/todos/_todo.html.erb
+
+<tao-todo-item id="todo-item-<%= component.todo.id %>">
+  <%= check_box_tag nil, '1', component.todo.completed, class: 'todo-checkbox' %>
+  <div class="tags">
+    <% component.tags.each do |tag| %>
+      <%= link_to tag, '#', class: 'tag' %>
+    <% end %>
+  </div>
+  <div class="content"><%= component.todo.content %></div>
+<tao-todo-item>
+```
