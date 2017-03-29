@@ -1,15 +1,15 @@
 假设我们已经有一个 `todos#index` 页面，这个页面的内容是一个 Todo 的列表：
 
-```
-# app/views/todos/index.html.erb
+```erb
+<!-- app/views/todos/index.html.erb -->
 
 <%= render @todos %>
 ```
 
 现在我们希望将 Todo 抽象为独立的组件，这样在 `_todo.html.erb` 这个 partial 模版里面，只需要调用 Todo 组件对应的 view helper：
 
-```
-# app/views/todos/_todo.html.erb
+```erb
+<!-- app/views/todos/_todo.html.erb -->
 
 <%= tao_todo_item todo %>
 ```
@@ -56,7 +56,7 @@ end
 
 `Todos::ItemComponent` 对应的 view helper 名称就是 `tao_todo_item`，其中 `tao` 这个前缀是可以在 ApplicationComponent 或者 ItemComponent 里面重新定义的，比如：
 
-```
+```ruby
 class Todos::ItemComponent < ApplicationComponent
 
   ...
@@ -70,7 +70,7 @@ end
 
 Component 类的另一个作用是决定组件的渲染逻辑，默认的渲染逻辑会尝试在 `app/views/components/todos/` 文件夹里面查找名称为 `_item.html.erb` 的 partial 模版，如果找到了就渲染这个模版，如果没有找到就渲染一个默认的 Custom Element 容器，例如：
 
-```
+```erb
 <tao-todo-item>
   <!-- 如果调用 view helper 的时候提供了block，那么 block 的内容会渲染在这里 -->
 </tao-todo-item>
@@ -78,8 +78,8 @@ Component 类的另一个作用是决定组件的渲染逻辑，默认的渲染�
 
 所以现在我们需要在 `app/views/components/todos/` 文件夹里面创建 `_todo.html.erb` 模版，然后在这里面编写 Todo 组件的 HTML：
 
-```html
-# app/views/components/todos/_todo.html.erb
+```erb
+<!-- app/views/components/todos/_todo.html.erb -->
 
 <tao-todo-item id="todo-item-<%= component.todo.id %>">
   <%= check_box_tag nil, '1', component.todo.completed, class: 'todo-checkbox' %>
@@ -109,8 +109,8 @@ end
 
 然后修改 `_todo.html.erb`：
 
-```
-# app/views/components/todos/_todo.html.erb
+```erb
+<!-- app/views/components/todos/_todo.html.erb -->
 
 <tao-todo-item id="todo-item-<%= component.todo.id %>">
   <%= check_box_tag nil, '1', component.todo.completed, class: 'todo-checkbox' %>
