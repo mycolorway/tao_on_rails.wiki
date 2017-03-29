@@ -6,7 +6,7 @@
 <%= render @todos %>
 ```
 
-现在我们希望将 Todo 抽象为独立的组件，这样在`_todo.html.erb`这个 partial 模版里面，只需要调用 Todo 组件对应的 view helper：
+现在我们希望将 Todo 抽象为独立的组件，这样在 `_todo.html.erb` 这个 partial 模版里面，只需要调用 Todo 组件对应的 view helper：
 
 ```
 # app/views/todos/_todo.html.erb
