@@ -14,6 +14,8 @@
 <%= tao_todo_item todo %>
 ```
 
+## 服务器端
+
 首先，我们需要创建服务器端对应的 Component 类：
 
 ```ruby
