@@ -16,7 +16,7 @@ Tao on Rails 在服务器端提供了一个 Component 基础类 [TaoOnRails::Com
 * 提供默认的渲染逻辑（如果找到对应的 partial 就渲染 partial，如果没有就渲染默认的 Custom Element）；
 * 可以根据需要定义 attribute 或者 helper method，成为类似 Presenter 的角色，将原来杂乱的 view helper 有序的组织起来。
 
-Tao on Rails 在客户端也提供了一个 Component 基础类 [Tao.Component](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/assets/javascripts/tao/component.coffee)，这个类其实是 `HTMLElement` 的子类，它封装了 [Custom Elements V1](https://developers.google.com/web/fundamentals/getting-started/primers/customelements) 的很多接口，方便我们基于 Custom Elements V1 来实现前端交互的模块化。
+Tao on Rails 在客户端也提供了一个 Component 基础类 [TaoComponent](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/assets/javascripts/tao/component.coffee)，这个类其实是 `HTMLElement` 的子类，它封装了 [Custom Elements V1](https://developers.google.com/web/fundamentals/getting-started/primers/customelements) 的很多接口，方便我们基于 Custom Elements V1 来实现前端交互的模块化。
 
 通过两个 Component 类，Tao on Rails 把后端的模版渲染和前端的交互串联起来，形成UI模块的一个完整的闭环。
 
@@ -32,15 +32,15 @@ Tao on Rails 在客户端也提供了一个 Component 基础类 [Tao.Component](
 
 ## Tao Page
 
-在 Tao on Rails 里，Page 也是一种特殊的 Component。每个页面的内容都会放到一个 Custom Element 里面，这个 Custom Element 继承自 Tao.Page，而 Tao.Page 又是继承自 Tao.Component 的。
+在 Tao on Rails 里，Page 也是一种特殊的 Component。每个页面的内容都会放到一个 Custom Element 里面，这个 Custom Element 继承自 TaoPage，而 TaoPage 又是继承自 TaoComponent 的。
 
 Tao on Rails 提倡尽量把页面的逻辑抽象到 Component 里面，通常 Tao Page 里面的交互逻辑是很少的，只需要处理页面里 Components 之间的通信。
 
 ## Tao Application
 
-Tao on Rails 应用程序的生命周期是通过 [Tao.Application](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/assets/javascripts/tao/application.coffee) 这个类来管理的，`Tao.Application` 是 `Tao.Module` 的子类。
+Tao on Rails 应用程序的生命周期是通过 [TaoApplication](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/assets/javascripts/tao/application.coffee) 这个类来管理的，`TaoApplication` 是 `TaoModule` 的子类。
 
-`Tao.Application` 的对象会在初始化的时候做这些事情：
+`TaoApplication` 的对象会在初始化的时候做这些事情：
 
 * _initGon：初始化来自服务器端的变量（依赖 [Gon gem](https://github.com/gazay/gon)）；
 * _initI18n: 设置默认locale（依赖 [i18n-js](https://github.com/fnando/i18n-js)）；
