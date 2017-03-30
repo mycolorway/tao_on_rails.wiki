@@ -112,7 +112,7 @@ end
 ```erb
 <!-- app/views/components/todos/_todo.html.erb -->
 
-<tao-todo-item id="todo-item-<%= component.todo.id %>">
+<%= content_tag 'tao-todo-item', id: "todo-item-#{component.todo.id}", completed: component.todo.completed do %>
   <%= check_box_tag nil, '1', component.todo.completed, class: 'todo-checkbox' %>
   <div class="tags">
     <% component.tags.each do |tag| %>
@@ -120,7 +120,7 @@ end
     <% end %>
   </div>
   <div class="content"><%= component.content_without_tags %></div>
-<tao-todo-item>
+<% end %>
 ```
 
 ## 客户端
@@ -136,9 +136,7 @@ class TodoItem extends TaoComponent
 
   _connected: ->
     @on 'change', '.todo-checkbox', (e) =>
-      $checkbox = $(e.currentTarget)
-      @completed = $checkbox.is(':checked')
-      $checkbox.data 'params', "todo[completed]=#{@completed}"
+      @completed = $(e.currentTarget).is(':checked')
 
 TaoComponent.register TodoItem
 ```
@@ -147,7 +145,7 @@ TaoComponent.register TodoItem
 
 `TaoComponent.attribute` 类方法用来声明组件的 attribute。声明 attribute 可以将组件的实例变量跟 HTML 元素上的 attribute 关联起来：实例变量的 get 方法就是从 HTML 元素上获取对应的 attribute value；set 方法就是将 value 写到 HTML 元素对应的 attribute 里。声明变量的时候还可以指定类型和默认值，这样 get/set 的时候会自动做类型转换和默认值的处理。更详细的信息请参考 API 文档。
 
-这里 checkbox 被点击之后做了两件事情，一个是设置 completed attribute，这样我们就可以根据 `tao-todo-item` 的 completed attribute 来定义响应的背景色：
+checkbox 被点击之后会设置组件的 completed attribute，这样我们就可以根据这个 attribute 来定义背景色：
 
 ```
 // app/assets/stylesheets/todos/components/item.scss
@@ -157,4 +155,17 @@ tao-todo-item[completed='true'] {
 }
 ```
 
-另一个是设置了 checkbox 上的 params 数据，这个 params 会用于 ujs 的 remote 请求。为了在点击 checkbox 的时候自动提交 ujs 的 remote 请求 
+为了在点击 checkbox 的之后自动提交 ujs 的 remote 请求，改变服务器上 Todo 的完成状态，我们还需要修改一下组件的 partial 模版：
+
+```
+```erb
+<!-- app/views/components/todos/_todo.html.erb -->
+
+<%= content_tag 'tao-todo-item', id: "todo-item-#{component.todo.id}", completed: component.todo.completed do %>
+  <%= check_box_tag 'completed', 'true', component.todo.completed, class: 'todo-checkbox',
+    data: {remote: true, url: todos_complete_path(component.todo), method: 'post'} %>
+  
+  ...
+<% end %>
+```
+```
