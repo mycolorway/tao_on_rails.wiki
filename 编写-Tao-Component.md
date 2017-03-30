@@ -34,10 +34,10 @@ class Todos::ItemComponent < ApplicationComponent
 end
 ```
 
-这个 Component 类会帮助我们动态定义对应的 view helper 方法，方法的默认命名规则是 `Component.tag_name.underscore`，而 `tag_name` 的定义是：
+这个 Component 类会帮助我们动态定义对应的 view helper 方法，这个方法的默认命名规则是 `Component.tag_name.underscore`，而 `tag_name` 的定义是：
 
 ```ruby
-# from TaoOnRails::Components::Base
+# TaoOnRails::Components::Base
 
 def self.tag_name
   @tag_name ||= "#{self.tag_prefix}-#{self.component_name.to_s.dasherize}"
@@ -54,7 +54,7 @@ def self.tag_prefix
 end
 ```
 
-`Todos::ItemComponent` 对应的 view helper 名称就是 `tao_todo_item`，其中 `tao` 这个前缀是可以在 ApplicationComponent 或者 ItemComponent 里面重新定义的，比如：
+所以 `Todos::ItemComponent` 对应的 view helper 名称就是 `tao_todo_item`，其中 `tao` 这个前缀是可以在 ApplicationComponent 或者 ItemComponent 里面重新定义的，比如：
 
 ```ruby
 class Todos::ItemComponent < ApplicationComponent
@@ -76,18 +76,18 @@ Component 类的另一个作用是决定组件的渲染逻辑，默认的渲染�
 </tao-todo-item>
 ```
 
-所以现在我们需要在 `app/views/components/todos/` 文件夹里面创建 `_todo.html.erb` 模版，然后在这里面编写 Todo 组件的 HTML：
+现在我们需要在 `app/views/components/todos/` 文件夹里面创建 `_todo.html.erb` 模版，然后在这里面编写 Todo 组件的 HTML：
 
 ```erb
 <!-- app/views/components/todos/_todo.html.erb -->
 
-<tao-todo-item id="todo-item-<%= component.todo.id %>">
+<%= content_tag 'tao-todo-item', id: "todo-item-#{component.todo.id}", completed: component.todo.completed do %>
   <%= check_box_tag nil, '1', component.todo.completed, class: 'todo-checkbox' %>
   <span class="todo-content"><%= component.todo.content %></span>
-<tao-todo-item>
+<% end %>
 ```
 
-Component 对象的实例会作为 local variable 传入这个 partial，所以模版里面可以使用 `component` 实例的任何 public attribute／method。假设我们现在有一个产品需求是，Todo 内容里面的 “#XXX#” 格式会定义任务的 Tag，Tag 需要渲染为链接，我们可以通过增加两个 public method 来实现这个需求：
+Component 对象的实例会作为 local variable 传入这个 partial，所以模版里面可以使用 `component` 实例的任何 public attribute／method。假设我们现在有一个产品需求是，Todo 内容里面的 “#XXX#” 格式会定义任务的 Tag，Tag 需要抽出来渲染为链接，我们可以通过增加两个 public method 来实现这个需求：
 
 ```ruby
 # app/components/todos/item_componnent.rb
@@ -127,7 +127,7 @@ end
 
 接下来我们要在客户端实现点击完成任务的交互：点击 checkbox 之后，请求完成任务的接口，并且把 Todo 的背景色改为绿色。
 
-为了在点击 checkbox 的之后自动提交 ujs 的 remote 请求，改变服务器上 Todo 的完成状态，我们还需要修改一下组件的 partial 模版：
+为了在点击 checkbox 的之后自动提交 ujs 的 remote 请求，改变服务器上 Todo 的完成状态，我们需要修改一下组件的 partial 模版：
 
 ```erb
 <!-- app/views/components/todos/_todo.html.erb -->
