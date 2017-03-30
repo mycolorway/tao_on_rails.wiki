@@ -8,7 +8,7 @@ Rails 的 UI 模块可以抽象为下图所示的模型：
 
 ![Rails UI Component](http://onijcmehl.bkt.clouddn.com/tao/rails-ui-component.png)
 
-在传统的 Rails 开发流程中，通常会通过 partial 模版来实现模版共享，但是 partial 模版并不能满足大型 SaaS 软件对模块化的需求；另一方面，也许是为了给开发者最大的自由度，Rails 官方并没有前端交互模块化的推荐方案，于是在大型 SaaS 软件中，随着时间的推移，前端交互脚本经常会变的越来越混乱、难以维护和扩展。
+在传统的 Rails 开发流程中，通常会通过 partial 模版来实现模版共享，但是 partial 模版并不能满足大型项目对模块化的需求；另一方面，也许是为了给开发者最大的自由度，Rails 官方并没有前端模块化的推荐方案，于是在大型项目中经常出现这样的问题：随着时间的推移，前端交互脚本变的越来越混乱、难以维护和扩展。
 
 Tao on Rails 在服务器端提供了一个 Component 基础类 [TaoOnRails::Components::Base](https://github.com/mycolorway/tao_on_rails/blob/v0.7.2/lib/tao_on_rails/components/base.rb)，这个基础类可以为它的子类提供这些功能：
 
@@ -43,8 +43,8 @@ Tao on Rails 应用程序的生命周期是通过 [TaoApplication](https://githu
 `TaoApplication` 的对象会在初始化的时候做这些事情：
 
 * _initGon：初始化来自服务器端的变量（依赖 [Gon gem](https://github.com/gazay/gon)）；
-* _initI18n: 设置默认locale（依赖 [i18n-js](https://github.com/fnando/i18n-js)）；
-* _initUjs：初始化 remote 链接的全局交互；
+* _initI18n: 初始化前端的locale配置（依赖 [i18n-js](https://github.com/fnando/i18n-js)）；
+* _initUjs：初始化 ujs remote 链接的全局交互；
 * _initTurbolinks: 绑定 Turbolinks 相关事件，访问／离开页面的时候创建／销毁 Tao Page 对象。
 
 
