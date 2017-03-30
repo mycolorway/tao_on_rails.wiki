@@ -76,7 +76,7 @@ Component 类的另一个作用是决定组件的渲染逻辑，默认的渲染�
 </tao-todo-item>
 ```
 
-现在我们需要在 `app/views/components/todos/` 文件夹里面创建 `_todo.html.erb` 模版，然后在这里面编写 Todo 组件的 HTML：
+现在我们需要在 `app/views/components/todos/` 文件夹里面创建 `_item.html.erb` 模版，然后在这里面编写 Todo 组件的 HTML：
 
 ```erb
 <!-- app/views/components/todos/_todo.html.erb -->
