@@ -127,10 +127,25 @@ end
 
 接下来我们要在客户端实现点击完成任务的交互：点击 checkbox 之后，请求完成任务的接口，并且把 Todo 的背景色改为绿色。
 
-首先，在 `app/assets/javascripts/todos/components/` 文件夹里创建 `item.coffee`，然后编写点击交互：
+为了在点击 checkbox 的之后自动提交 ujs 的 remote 请求，改变服务器上 Todo 的完成状态，我们还需要修改一下组件的 partial 模版：
+
+```erb
+<!-- app/views/components/todos/_todo.html.erb -->
+
+<%= content_tag 'tao-todo-item', id: "todo-item-#{component.todo.id}", completed: component.todo.completed do %>
+  <%= check_box_tag 'completed', 'true', component.todo.completed, class: 'todo-checkbox',
+    data: {remote: true, url: todos_complete_path(component.todo), method: 'post'} %>
+  
+  ...
+<% end %>
+```
+
+然后在 `app/assets/javascripts/todos/components/` 文件夹里创建 `item.coffee`，编写点击 checkbox 的事件：
 
 ```coffee
 class TodoItem extends TaoComponent
+
+  @tag 'tao-todo-item'
 
   @attribute 'completed', type: 'boolean', default: false
 
@@ -143,7 +158,7 @@ TaoComponent.register TodoItem
 
 其中，`_connected` 是对 CustomElement 回调方法 `connectedCallback` 的封装，`_connected` 会在元素被插入到 DOM 之后被调用， 并且会保证在 DOM ready 之后执行；类似的回调接口还有 `_init` `_disconnected` `_attributeChanged` 等，更详细的信息可以参考 API 文档。
 
-`TaoComponent.attribute` 类方法用来声明组件的 attribute。声明 attribute 可以将组件的实例变量跟 HTML 元素上的 attribute 关联起来：实例变量的 get 方法就是从 HTML 元素上获取对应的 attribute value；set 方法就是将 value 写到 HTML 元素对应的 attribute 里。声明变量的时候还可以指定类型和默认值，这样 get/set 的时候会自动做类型转换和默认值的处理。更详细的信息请参考 API 文档。
+`TaoComponent.attribute` 类方法用来声明组件的 attribute。声明 attribute 可以将组件的实例变量跟 HTML 元素上的 attribute 关联起来：实例变量的 get 方法就是从 HTML 元素上获取对应的 attribute value；set 方法就是将 value 写到 HTML 元素对应的 attribute 里。声明变量的时候还可以指定类型和默认值，这样 get/set 的时候会自动做类型转换和默认值的处理。更详细的信息可以参考 API 文档。
 
 checkbox 被点击之后会设置组件的 completed attribute，这样我们就可以根据这个 attribute 来定义背景色：
 
@@ -153,19 +168,4 @@ checkbox 被点击之后会设置组件的 completed attribute，这样我们就
 tao-todo-item[completed='true'] {
   background: green;
 }
-```
-
-为了在点击 checkbox 的之后自动提交 ujs 的 remote 请求，改变服务器上 Todo 的完成状态，我们还需要修改一下组件的 partial 模版：
-
-```
-```erb
-<!-- app/views/components/todos/_todo.html.erb -->
-
-<%= content_tag 'tao-todo-item', id: "todo-item-#{component.todo.id}", completed: component.todo.completed do %>
-  <%= check_box_tag 'completed', 'true', component.todo.completed, class: 'todo-checkbox',
-    data: {remote: true, url: todos_complete_path(component.todo), method: 'post'} %>
-  
-  ...
-<% end %>
-```
 ```
