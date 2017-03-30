@@ -157,4 +157,4 @@ tao-todo-item[completed='true'] {
 }
 ```
 
-另一个是设置了 checkbox 上的 params 数据，这个 params 会用于 ujs 的 remote 请求。为了在点击 checkbox 的时候 ujs 会自动提交
+另一个是设置了 checkbox 上的 params 数据，这个 params 会用于 ujs 的 remote 请求。为了在点击 checkbox 的时候自动提交 ujs 的 remote 请求 
