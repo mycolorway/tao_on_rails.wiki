@@ -1,6 +1,6 @@
 `Tao` 是中文“道”的英文单词，可以理解为我们团队的“前端之道”、“工程之道”或者“产品之道”，反映了我们做产品的方法与态度。
 
-Tao on Rails 本质上是 [Ruby on Rails](http://rubyonrails.org/) 在前端模块化方面的补充，填补了 Rails 在大型 SasS 软件前端模块化需求上的空白。所以 Tao on Rails 的开发模式跟传统的 Rails 基本上是一样的：前端脚本负责交互逻辑，交互行为会产生 remote link/form 请求，服务器端处理数据、渲染模版，然后通过 SJR 响应更新页面或者局部的状态。
+Tao on Rails 本质上是 [Ruby on Rails](http://rubyonrails.org/) 在前端模块化方面的补充，填补了 Rails 在这方面的空白。所以 Tao on Rails 的开发模式跟传统的 Rails 基本上是一样的：前端脚本负责交互逻辑，交互行为会产生 remote link/form 请求，服务器端处理数据、渲染模版，然后通过 SJR 响应更新页面或者局部的状态。
 
 ## UI 的模块化：Tao Component
 
